@@ -1,0 +1,35 @@
+export const CUISINES = [
+    "Indian",
+    "Chinese",
+    "Italian",
+    "South Indian",
+    "North Indian",
+    "Mexican",
+    "Continental",
+    "Thai",
+    "Fast Food",
+    "Mughlai",
+    "Street Food",
+    "Hyderabadi",
+];
+
+export const MENU_CATEGORIES = [
+    "Starters",
+    "Main Course",
+    "Biryani",
+    "Pizza",
+    "Burger",
+    "Momos",
+    "South Indian",
+    "Chinese",
+    "Desserts",
+    "Pasta",
+    "Rice",
+    "Drinks",
+    "Snacks",
+    "Sweets",
+    "Noodles",
+    "Bakery",
+    "Beverages",
+    "Ice Cream"
+];

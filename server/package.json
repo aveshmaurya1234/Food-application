@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon server/server.js",
-    "start": "nodemon server/server.js",
-    "stripe": "stripe listen --forward-to localhost:8000/api/v1/order/webhook",
-    "build": "npm install && npm install --prefix client && npm run build --prefix client"
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "stripe": "stripe listen --all-snapshot --forward-to localhost:8000/api/v1/order/webhook",
+    "build": "npm install && npm install --prefix ../client && npm run build --prefix ../client"
   },
   "keywords": [],
   "author": "",

@@ -1,4 +1,6 @@
 import express from "express";
+import path from "path";
+import url from "url";
 
 // Routes
 import userRouter from "./routes/user.route.js";
@@ -10,8 +12,10 @@ import orderRouter from "./routes/order.routr.js";
 import securityMiddleware from "./middlewares/security.middleware.js";
 import RouteNotFound from "./middlewares/notFound.middleware.js";
 import googleAuthMiddleware from "./middlewares/googleOAuth.middleware.js";
+
 import { stripeWebhook } from "./controller/order.controller.js";
 
+const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 
 const app = express();
 
@@ -25,8 +29,12 @@ app.post(
 // Security and common middlewares
 securityMiddleware(app);
 
-// Initialize Google Passport
+// Initialize Google Passport // Google authentication
 googleAuthMiddleware(app)
+
+// 4. Serve React build files
+const clientPath = path.join(__dirname, "../client/dist");
+app.use(express.static(clientPath));
 
 // API Routes
 app.use("/api/v1/user", userRouter);
@@ -34,22 +42,17 @@ app.use("/api/v1/restaurant", restaurantRouter);
 app.use("/api/v1/menu", menuRouter);
 app.use("/api/v1/order", orderRouter);
 
+
+// React frontend fallback
+app.use((req, res, next) => {
+  if ( req.method !== "GET" || req.path.startsWith("/api/")) {
+    return next();
+  }
+
+  res.sendFile(path.join(clientPath, "index.html"));
+});
+
 // 404 Not Found Middleware
 app.use(RouteNotFound);
 
 export default app;
-
-
-// const DIRNAME = path.resolve()
-
-
-// app.use(express.static(path.join(DIRNAME,"/client/dist")))
-// app.use("*",(_, res) => {
-//     res.sendFile(path.resolve(DIRNAME, "client", "dist", "index.html"))
-// })
-
-// app.use(express.static(path.join(DIRNAME, "client", "dist")));
-
-// app.use(/.*/,(req, res) => {
-//   res.sendFile(path.resolve(DIRNAME, "client", "dist", "index.html"));
-// });

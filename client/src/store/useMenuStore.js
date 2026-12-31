@@ -4,7 +4,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { useRestaurantStore } from "./useRestaurant";
 
-const API_END_POINT = "http://localhost:8000/api/v1/menu";
+const API_END_POINT = "https://food-application-av64.onrender.com/api/v1/menu";
 axios.defaults.withCredentials=true;
 
 export const useMenuStore = create()(persist((set) => ({
